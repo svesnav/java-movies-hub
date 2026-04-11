@@ -32,7 +32,7 @@ public class MoviesHandler extends BaseHttpHandler {
             handleById(ex, path.substring("/movies/".length()));
             return;
         }
-        sendJson(ex, 404, new ErrorResponse("Фильм не найден"));
+        sendJson(ex, 404, new ErrorResponse("Запрос не поддерживается"));
     }
 
     private void handleCollection(HttpExchange ex) throws IOException {
@@ -93,7 +93,7 @@ public class MoviesHandler extends BaseHttpHandler {
         if ("GET".equalsIgnoreCase(method)) {
             var movie = moviesStore.getById(id);
             if (movie == null) {
-                sendJson(ex, 404, new ErrorResponse("Фильм не найден"));
+                sendJson(ex, 404, new ErrorResponse("Фильм с ID '" + id + "' не найден"));
                 return;
             }
             sendJson(ex, 200, movie);
@@ -103,7 +103,7 @@ public class MoviesHandler extends BaseHttpHandler {
         if ("DELETE".equalsIgnoreCase(method)) {
             boolean deleted = moviesStore.deleteById(id);
             if (!deleted) {
-                sendJson(ex, 404, new ErrorResponse("Фильм не найден"));
+                sendJson(ex, 404, new ErrorResponse("Фильм с ID '" + id + "' не найден"));
                 return;
             }
             sendNoContent(ex);

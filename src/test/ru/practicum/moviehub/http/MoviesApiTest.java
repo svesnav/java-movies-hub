@@ -158,7 +158,7 @@ public class MoviesApiTest {
 
         assertEquals(404, resp.statusCode());
         assertJsonContentType(resp);
-        assertError(resp, "Фильм не найден");
+        assertError(resp, "Фильм с ID '9999' не найден");
     }
 
     @Test
@@ -188,7 +188,7 @@ public class MoviesApiTest {
         HttpResponse<String> resp = sendDelete("/movies/12345");
         assertEquals(404, resp.statusCode());
         assertJsonContentType(resp);
-        assertError(resp, "Фильм не найден");
+        assertError(resp, "Фильм с ID '12345' не найден");
     }
 
     @Test
