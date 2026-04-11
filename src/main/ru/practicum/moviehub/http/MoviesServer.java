@@ -23,7 +23,7 @@ public class MoviesServer {
     public void start() {
 
         server.start();
-        logger.info("HTTP Сервер запущен на порте: "+ server.getAddress().getPort());
+        logger.info("HTTP Сервер запущен на порте: " + server.getAddress().getPort());
     }
 
     public void stop() {
